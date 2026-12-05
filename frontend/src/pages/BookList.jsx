@@ -20,6 +20,15 @@ export default function BookList() {
   const [result, setResult] = useState(null);
   const [status, setStatus] = useState('loading'); // 'loading' | 'ok' | 'error'
   const [error, setError] = useState('');
+  const [slow, setSlow] = useState(false);
+
+  // The free hosting plan puts the API to sleep when idle; the first request can take ~1 minute.
+  // Tell the visitor instead of leaving them staring at "Loading…".
+  useEffect(() => {
+    if (result) return;
+    const t = setTimeout(() => setSlow(true), 4000);
+    return () => clearTimeout(t);
+  }, [result]);
 
   const key = params.toString();
   useEffect(() => {
@@ -72,7 +81,12 @@ export default function BookList() {
         </>
       )}
 
-      {status === 'loading' && !result && <p className="muted">Loading…</p>}
+      {status === 'loading' && !result && (
+        <p className="muted">
+          Loading…
+          {slow && ' The server is waking up (free hosting sleeps when idle). This can take up to a minute.'}
+        </p>
+      )}
     </section>
   );
 }

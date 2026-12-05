@@ -1,5 +1,7 @@
 # 📚 Online Bookstore (MERN)
 
+[![CI](https://github.com/5076t34-oss/bookstore-mern/actions/workflows/ci.yml/badge.svg)](https://github.com/5076t34-oss/bookstore-mern/actions/workflows/ci.yml)
+
 A full-stack online bookstore built with **MongoDB, Express, React and Node.js**.
 Users can browse and search books, add them to a cart, and place orders; admins manage the catalogue.
 
@@ -103,6 +105,7 @@ cd frontend && npm test    # 9 cart logic tests
 - [API Reference](docs/API.md) — every endpoint with examples
 - [Architecture](docs/ARCHITECTURE.md) — how the pieces fit and why
 - [Development Log](docs/DEVLOG.md) — decisions and lessons learned, step by step
+- [Deployment](docs/DEPLOYMENT.md) — how it's hosted (Atlas + Render + Vercel), step by step
 - [Roadmap](docs/ROADMAP.md)
 
 ## 👤 Author
