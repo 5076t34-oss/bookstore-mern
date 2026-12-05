@@ -35,6 +35,7 @@
 - **`api.js`** — the only file that talks to the backend; throws an `Error` with the server's message and status code.
 - **Pages** own data fetching (`useEffect` + `AbortController`); **components** only render props.
 - **Catalogue state is stored in the URL** via `useSearchParams`, so the URL is the single source of truth for search, genre, sort and page.
+- **Cart state** is global: `CartProvider` (React Context) wraps the app and delegates every change to a pure `cartReducer`. The provider saves to `localStorage` on each change and listens for the `storage` event to sync other tabs.
 - In development, Vite proxies `/api` → `http://localhost:5000`. In production, `VITE_API_URL` points at the deployed API.
 
 ## Data model (current)

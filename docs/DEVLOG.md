@@ -50,3 +50,29 @@ A record of what I built at each step, the decisions I made, and what I learned.
 - _Your words here: e.g. what useEffect cleanup does, or why URL state beats component state for filters._
 
 **Next:** Step 3 — shopping cart.
+
+---
+
+## Step 3 — Shopping cart  · 2026-12-04
+
+**Built**
+- Cart page (`/cart`) with quantity controls, remove, empty cart, line totals and order summary
+- "Add to cart" with a quantity picker on the book page, plus a live item count in the header
+- Cart is saved in `localStorage` (survives refresh and closing the browser) and stays in sync across open tabs
+- 9 unit tests for the cart logic with Vitest
+
+**Decisions**
+- **`useReducer` + Context instead of a library (Redux):** the cart is one piece of state with a few
+  actions, so built-in React tools are enough and keep dependencies low.
+- **All cart rules live in a pure reducer** (`cart/cartReducer.js`) with no React or browser code,
+  so they can be unit tested in milliseconds. The Context is just a thin wrapper around it.
+- **Quantities can never exceed stock**, enforced in the reducer, not just by disabling buttons.
+- **Money is added up in cents** (`1499` not `14.99`) to avoid floating-point errors like `0.1 + 0.2 = 0.30000000000000004`.
+- **Saved carts are validated when loaded**: `localStorage` can hold old or hand-edited data, so invalid items are dropped instead of crashing the app.
+- **The cart stores a snapshot of price and stock.** These can go stale, so in Step 5 the server will
+  re-check prices and stock at checkout. The client is never trusted for the final total.
+
+**What I learned**
+- _Your words here: e.g. why reducers make state changes predictable, or what goes wrong with floats and money._
+
+**Next:** Step 4 — user accounts and authentication.

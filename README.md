@@ -3,7 +3,7 @@
 A full-stack online bookstore built with **MongoDB, Express, React and Node.js**.
 Users can browse and search books, add them to a cart, and place orders; admins manage the catalogue.
 
-> **Status:** 🚧 In progress — Step 2 of 6 complete (API + React catalogue). See the [Roadmap](docs/ROADMAP.md).
+> **Status:** 🚧 In progress — Step 3 of 6 complete (API, React catalogue, shopping cart). See the [Roadmap](docs/ROADMAP.md).
 
 <!-- When deployed, add: **Live demo:** https://...  |  **Screenshots:** docs/screenshots/ -->
 
@@ -20,7 +20,7 @@ Users can browse and search books, add them to a cart, and place orders; admins 
 | React catalogue: debounced search, genre filter, sort, pagination (state kept in the URL) | ✅ Done |
 | Book details page with stock status | ✅ Done |
 | Loading, empty and error states | ✅ Done |
-| Shopping cart | ⏳ Step 3 |
+| Shopping cart: quantities limited by stock, saved across visits, synced between tabs | ✅ Done |
 | User accounts (JWT auth) & admin role | ⏳ Step 4 |
 | Orders & checkout | ⏳ Step 5 |
 | Deployment (Render + Vercel + MongoDB Atlas) | ⏳ Step 6 |
@@ -29,7 +29,7 @@ Users can browse and search books, add them to a cart, and place orders; admins 
 
 - **Backend:** Node.js, Express 5, Mongoose (MongoDB ODM)
 - **Database:** MongoDB (Atlas in production, in-memory for local dev/tests)
-- **Testing:** Node's built-in test runner + Supertest
+- **Testing:** Node's built-in test runner + Supertest (API), Vitest (frontend logic)
 - **Frontend:** React 19 + Vite, React Router, plain CSS (no UI library)
 
 ## 📁 Project Structure
@@ -51,8 +51,9 @@ bookstore-mern/
 │   └── src/
 │       ├── api.js                  # All backend calls in one place
 │       ├── App.jsx                 # Layout + routes
-│       ├── pages/                  # BookList, BookDetails, NotFound
-│       ├── components/             # BookCard, BookCover, Filters, Pagination
+│       ├── cart/                   # Cart reducer (pure logic + tests) and React Context
+│       ├── pages/                  # BookList, BookDetails, CartPage, NotFound
+│       ├── components/             # BookCard, BookCover, Filters, Pagination, QuantityInput
 │       └── index.css               # Styles
 └── docs/                           # Architecture, API reference, dev log
 ```
@@ -84,8 +85,8 @@ Open <http://localhost:5173>. Vite forwards `/api` requests to the backend, so b
 ### Run the tests
 
 ```bash
-cd backend
-npm test
+cd backend && npm test     # 7 API tests
+cd frontend && npm test    # 9 cart logic tests
 ```
 
 ## 📖 Documentation
