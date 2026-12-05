@@ -3,7 +3,7 @@
 A full-stack online bookstore built with **MongoDB, Express, React and Node.js**.
 Users can browse and search books, add them to a cart, and place orders; admins manage the catalogue.
 
-> **Status:** 🚧 In progress — Step 3 of 6 complete (API, React catalogue, shopping cart). See the [Roadmap](docs/ROADMAP.md).
+> **Status:** 🚧 In progress — Step 4 of 6 complete (API, catalogue, cart, accounts & admin). See the [Roadmap](docs/ROADMAP.md).
 
 <!-- When deployed, add: **Live demo:** https://...  |  **Screenshots:** docs/screenshots/ -->
 
@@ -21,13 +21,15 @@ Users can browse and search books, add them to a cart, and place orders; admins 
 | Book details page with stock status | ✅ Done |
 | Loading, empty and error states | ✅ Done |
 | Shopping cart: quantities limited by stock, saved across visits, synced between tabs | ✅ Done |
-| User accounts (JWT auth) & admin role | ⏳ Step 4 |
+| Accounts: register/login with hashed passwords (bcrypt) and JWT | ✅ Done |
+| Admin role: add, edit and delete books (enforced by the API, not just hidden in the UI) | ✅ Done |
+| Login rate limiting, generic login errors, no self-promotion to admin | ✅ Done |
 | Orders & checkout | ⏳ Step 5 |
 | Deployment (Render + Vercel + MongoDB Atlas) | ⏳ Step 6 |
 
 ## 🛠 Tech Stack
 
-- **Backend:** Node.js, Express 5, Mongoose (MongoDB ODM)
+- **Backend:** Node.js, Express 5, Mongoose (MongoDB ODM), bcrypt, JSON Web Tokens, express-rate-limit
 - **Database:** MongoDB (Atlas in production, in-memory for local dev/tests)
 - **Testing:** Node's built-in test runner + Supertest (API), Vitest (frontend logic)
 - **Frontend:** React 19 + Vite, React Router, plain CSS (no UI library)
@@ -39,10 +41,11 @@ bookstore-mern/
 ├── backend/
 │   ├── src/
 │   │   ├── config/db.js            # MongoDB connection
-│   │   ├── models/Book.js          # Mongoose schema + validation
+│   │   ├── models/                 # Book and User schemas + validation
 │   │   ├── controllers/            # Request handling logic
 │   │   ├── routes/                 # URL → controller mapping
-│   │   ├── middleware/             # 404 + central error handler
+│   │   ├── middleware/             # auth (protect, requireAdmin), 404, error handler
+│   │   ├── utils/token.js          # JWT sign/verify
 │   │   ├── app.js                  # Express app (imported by tests)
 │   │   ├── server.js               # Starts the server
 │   │   └── seed.js                 # Sample data
@@ -51,8 +54,10 @@ bookstore-mern/
 │   └── src/
 │       ├── api.js                  # All backend calls in one place
 │       ├── App.jsx                 # Layout + routes
+│       ├── auth/                   # AuthContext (login state) and RequireAuth (protected pages)
 │       ├── cart/                   # Cart reducer (pure logic + tests) and React Context
-│       ├── pages/                  # BookList, BookDetails, CartPage, NotFound
+│       ├── pages/                  # BookList, BookDetails, CartPage, AuthPage, NotFound
+│       │   └── admin/              # AdminBooks (table), BookForm (add/edit)
 │       ├── components/             # BookCard, BookCover, Filters, Pagination, QuantityInput
 │       └── index.css               # Styles
 └── docs/                           # Architecture, API reference, dev log
@@ -68,6 +73,8 @@ npm install
 cp .env.example .env      # Windows PowerShell: Copy-Item .env.example .env
 npm run dev
 ```
+
+To get an **admin account**, set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `backend/.env` before starting; it is created automatically on startup.
 
 The API starts at `http://localhost:5000/api`. With `MONGO_URI` left empty it uses a temporary
 in-memory database pre-filled with sample books, so it works with zero setup.
@@ -85,7 +92,7 @@ Open <http://localhost:5173>. Vite forwards `/api` requests to the backend, so b
 ### Run the tests
 
 ```bash
-cd backend && npm test     # 7 API tests
+cd backend && npm test     # 14 API tests (books + auth)
 cd frontend && npm test    # 9 cart logic tests
 ```
 

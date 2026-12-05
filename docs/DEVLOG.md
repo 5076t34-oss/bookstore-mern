@@ -76,3 +76,40 @@ A record of what I built at each step, the decisions I made, and what I learned.
 - _Your words here: e.g. why reducers make state changes predictable, or what goes wrong with floats and money._
 
 **Next:** Step 4 — user accounts and authentication.
+
+---
+
+## Step 4 — Accounts, login and admin role  · 2026-12-04
+
+**Built**
+- `User` model, `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`
+- `protect` and `requireAdmin` middleware; creating, editing and deleting books is now admin-only
+- Login and register pages, "Hi, name / Log out" in the header, login remembered across visits
+- Admin area: book table with search, add/edit form with per-field errors, delete with confirmation
+- Admin account created at startup from `ADMIN_EMAIL` / `ADMIN_PASSWORD` in `.env`
+- 7 new API tests (14 total), including permission checks (401 vs 403)
+
+**Security decisions**
+- **Passwords hashed with bcrypt** (cost 12). The plain password is never stored, and the hash is
+  excluded from queries by default (`select: false`) and stripped from every JSON response.
+- **Role is never read from the request** on sign-up, so nobody can register themselves as an admin (there's a test for this).
+- **Same error for wrong email and wrong password**, so the login form can't be used to discover which emails have accounts.
+- **Rate limiting** on login and register (20 per 15 min per IP) to slow down password guessing.
+- **The server enforces permissions on every request.** Hiding admin pages in React is only for
+  convenience. I verified a normal user calling `DELETE /api/books/:id` directly gets `403`.
+- **The user is reloaded from the database on each request**, so a deleted account or removed admin role
+  takes effect immediately, not when the token expires.
+- **No secrets in code**: JWT secret and admin credentials come from `.env` (git-ignored); the server
+  refuses to start in production without `JWT_SECRET`.
+
+**Trade-off: where to keep the token**
+I store the JWT in `localStorage` and send it as a `Bearer` header. It's simple and works when frontend and
+API are on different domains (Vercel + Render). The downside: if an attacker managed to run JavaScript
+on the page (XSS), they could read it. The alternative is an `httpOnly` cookie, which JavaScript can't read
+but needs CSRF protection and cross-site cookie settings. React escapes output by default and the app
+never injects raw HTML, which keeps XSS risk low. For a bigger production app I'd move to `httpOnly` cookies.
+
+**What I learned**
+- _Your words here: e.g. the difference between authentication (who are you?) and authorization (what may you do?), or 401 vs 403._
+
+**Next:** Step 5 — orders and checkout.

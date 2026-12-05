@@ -147,6 +147,38 @@ a.btn-primary { display: inline-block; text-decoration: none; }
 .btn-block { width: 100%; margin-top: 0.5rem; }
 .cart-empty { text-align: center; padding: 3rem 0; }
 
+/* Auth + forms */
+.user-menu { display: inline-flex; gap: 0.6rem; align-items: center; }
+.auth-card {
+  max-width: 400px; margin: 2rem auto; background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem 1.75rem;
+}
+.auth-card h1 { margin-top: 0; }
+.auth-card form, .book-form { display: flex; flex-direction: column; gap: 1rem; }
+.auth-card label, .book-form label { display: flex; flex-direction: column; gap: 0.35rem; font-weight: 500; font-size: 0.95rem; }
+.auth-card input, .book-form input, .book-form select, .book-form textarea {
+  padding: 0.6rem 0.8rem; border: 1px solid var(--border); border-radius: var(--radius);
+  font: inherit; font-weight: 400; background: var(--surface);
+}
+.field-error { color: var(--danger); font-size: 0.85rem; font-weight: 400; }
+.auth-switch { text-align: center; margin: 1.25rem 0 0; }
+.auth-switch a { color: var(--accent-dark); }
+
+/* Admin */
+.admin-header { display: flex; justify-content: space-between; align-items: center; }
+.admin-table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.admin-table th, .admin-table td { padding: 0.65rem 0.8rem; text-align: left; border-bottom: 1px solid var(--border); }
+.admin-table th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); background: #fafaf9; }
+.admin-table .num { text-align: right; }
+.admin-table a { text-decoration: none; }
+.admin-table a:hover { text-decoration: underline; }
+.row-actions { display: flex; gap: 0.9rem; justify-content: flex-end; }
+.row-actions a { color: var(--accent-dark); }
+.form-page { max-width: 640px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-actions { display: flex; gap: 1rem; align-items: center; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
 @media (max-width: 760px) {
   .cart-layout { grid-template-columns: 1fr; }
   .cart-item { grid-template-columns: 60px 1fr; }

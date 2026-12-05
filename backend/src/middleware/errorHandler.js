@@ -20,6 +20,11 @@ export function errorHandler(err, req, res, next) {
   if (err instanceof mongoose.Error.CastError) {
     return res.status(400).json({ message: `Invalid ${err.path}: ${err.value}` });
   }
+  // Unique index violation (e.g. two sign-ups with the same email at the same moment)
+  if (err.code === 11000) {
+    const field = Object.keys(err.keyValue ?? {})[0] ?? 'value';
+    return res.status(409).json({ message: `That ${field} is already in use` });
+  }
   // Bad JSON body
   if (err.type === 'entity.parse.failed') {
     return res.status(400).json({ message: 'Malformed JSON body' });

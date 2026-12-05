@@ -30,6 +30,21 @@
 | Capped `limit` (max 50) | Prevents a single request from dumping the whole collection. |
 | In-memory MongoDB when `MONGO_URI` is empty | Anyone can clone and run the project with no database setup; production refuses to start without a real DB. |
 
+## Authentication flow
+
+```
+ register / login ──▶ server checks password (bcrypt) ──▶ returns { token, user }
+                                                             │
+ browser stores token (localStorage) ◀───────────────────────┘
+ every API call ──▶ Authorization: Bearer <token>
+                    ──▶ protect: verify JWT signature + expiry, load user from DB
+                    ──▶ requireAdmin (book writes only): role === 'admin' or 403
+```
+
+- **401** = not logged in / bad token. **403** = logged in but not allowed.
+- The frontend's `RequireAuth` only decides which pages to *show*; all real checks happen in the API.
+- On page load the frontend calls `GET /auth/me` to confirm a saved token is still valid. Any `401` while logged in logs the user out.
+
 ## Frontend structure
 
 - **`api.js`** — the only file that talks to the backend; throws an `Error` with the server's message and status code.
@@ -42,4 +57,6 @@
 
 **Book** — title, author, description, genre (enum), price, stock, publishedYear, coverImage, timestamps.
 
-Planned: **User** (name, email, hashed password, role), **Order** (user, items[], total, status).
+**User** — name, email (unique, lowercase), password (bcrypt hash, never returned), role (`user` | `admin`), timestamps.
+
+Planned: **Order** (user, items[], total, status).

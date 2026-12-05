@@ -1,16 +1,18 @@
-import { test, before, after, beforeEach } from 'node:test';
+import { test, before, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import request from 'supertest';
 import app from '../src/app.js';
 import Book from '../src/models/Book.js';
-import { connectDB, disconnectDB } from '../src/config/db.js';
+import { useTestDB, createUser, bearer } from './helpers.js';
 
+useTestDB();
+
+let admin; // headers with an admin token
+let user; // headers with a normal user token
 before(async () => {
-  console.log = () => {}; // keep test output clean
-  console.warn = () => {};
-  await connectDB(''); // always use in-memory DB for tests
+  admin = bearer((await createUser('admin')).token);
+  user = bearer((await createUser('user')).token);
 });
-after(disconnectDB);
 beforeEach(() => Book.deleteMany({}));
 
 const valid = { title: 'Dune', author: 'Frank Herbert', price: 14.99, genre: 'Fiction' };
@@ -27,15 +29,26 @@ test('GET /api/books/genres returns the genre list', async () => {
   assert.ok(res.body.includes('Fiction'));
 });
 
-test('POST /api/books creates a book', async () => {
-  const res = await request(app).post('/api/books').send(valid);
+test('POST /api/books: admin can create a book', async () => {
+  const res = await request(app).post('/api/books').set(admin).send(valid);
   assert.equal(res.status, 201);
   assert.equal(res.body.title, 'Dune');
   assert.ok(res.body._id);
 });
 
+test('writes need a login (401) and the admin role (403)', async () => {
+  const { _id } = await Book.create(valid);
+
+  assert.equal((await request(app).post('/api/books').send(valid)).status, 401);
+  assert.equal((await request(app).post('/api/books').set(user).send(valid)).status, 403);
+  assert.equal((await request(app).put(`/api/books/${_id}`).set(user).send({ price: 1 })).status, 403);
+  assert.equal((await request(app).delete(`/api/books/${_id}`).set(user)).status, 403);
+
+  assert.equal(await Book.countDocuments(), 1); // nothing changed
+});
+
 test('POST /api/books rejects missing fields and negative price', async () => {
-  const res = await request(app).post('/api/books').send({ title: 'X', price: -1 });
+  const res = await request(app).post('/api/books').set(admin).send({ title: 'X', price: -1 });
   assert.equal(res.status, 400);
   assert.ok(res.body.errors.author);
   assert.ok(res.body.errors.price);
@@ -65,10 +78,10 @@ test('GET/PUT/DELETE /api/books/:id', async () => {
   let res = await request(app).get(`/api/books/${_id}`);
   assert.equal(res.status, 200);
 
-  res = await request(app).put(`/api/books/${_id}`).send({ price: 9.5 });
+  res = await request(app).put(`/api/books/${_id}`).set(admin).send({ price: 9.5 });
   assert.equal(res.body.price, 9.5);
 
-  res = await request(app).delete(`/api/books/${_id}`);
+  res = await request(app).delete(`/api/books/${_id}`).set(admin);
   assert.equal(res.status, 204);
 
   res = await request(app).get(`/api/books/${_id}`);
