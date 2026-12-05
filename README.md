@@ -3,7 +3,7 @@
 A full-stack online bookstore built with **MongoDB, Express, React and Node.js**.
 Users can browse and search books, add them to a cart, and place orders; admins manage the catalogue.
 
-> **Status:** 🚧 In progress — Step 4 of 6 complete (API, catalogue, cart, accounts & admin). See the [Roadmap](docs/ROADMAP.md).
+> **Status:** 🚧 In progress — Step 5 of 6 complete. The store works end to end; deployment is next. See the [Roadmap](docs/ROADMAP.md).
 
 <!-- When deployed, add: **Live demo:** https://...  |  **Screenshots:** docs/screenshots/ -->
 
@@ -24,7 +24,9 @@ Users can browse and search books, add them to a cart, and place orders; admins 
 | Accounts: register/login with hashed passwords (bcrypt) and JWT | ✅ Done |
 | Admin role: add, edit and delete books (enforced by the API, not just hidden in the UI) | ✅ Done |
 | Login rate limiting, generic login errors, no self-promotion to admin | ✅ Done |
-| Orders & checkout | ⏳ Step 5 |
+| Checkout: server re-checks prices and stock; stock reserved atomically so the last copy can't be sold twice | ✅ Done |
+| "My orders" with status tracking; customers can cancel while processing (stock is returned) | ✅ Done |
+| Admin order list: filter by status, move orders through processing → shipped → delivered | ✅ Done |
 | Deployment (Render + Vercel + MongoDB Atlas) | ⏳ Step 6 |
 
 ## 🛠 Tech Stack
@@ -41,7 +43,7 @@ bookstore-mern/
 ├── backend/
 │   ├── src/
 │   │   ├── config/db.js            # MongoDB connection
-│   │   ├── models/                 # Book and User schemas + validation
+│   │   ├── models/                 # Book, User and Order schemas + validation
 │   │   ├── controllers/            # Request handling logic
 │   │   ├── routes/                 # URL → controller mapping
 │   │   ├── middleware/             # auth (protect, requireAdmin), 404, error handler
@@ -56,8 +58,8 @@ bookstore-mern/
 │       ├── App.jsx                 # Layout + routes
 │       ├── auth/                   # AuthContext (login state) and RequireAuth (protected pages)
 │       ├── cart/                   # Cart reducer (pure logic + tests) and React Context
-│       ├── pages/                  # BookList, BookDetails, CartPage, AuthPage, NotFound
-│       │   └── admin/              # AdminBooks (table), BookForm (add/edit)
+│       ├── pages/                  # BookList, BookDetails, Cart, Checkout, MyOrders, OrderDetails, Auth
+│       │   └── admin/              # AdminBooks, BookForm (add/edit), AdminOrders
 │       ├── components/             # BookCard, BookCover, Filters, Pagination, QuantityInput
 │       └── index.css               # Styles
 └── docs/                           # Architecture, API reference, dev log
@@ -92,7 +94,7 @@ Open <http://localhost:5173>. Vite forwards `/api` requests to the backend, so b
 ### Run the tests
 
 ```bash
-cd backend && npm test     # 14 API tests (books + auth)
+cd backend && npm test     # 24 API tests (books, auth, orders)
 cd frontend && npm test    # 9 cart logic tests
 ```
 

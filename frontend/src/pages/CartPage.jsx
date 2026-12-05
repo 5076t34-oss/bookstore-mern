@@ -60,11 +60,8 @@ export default function CartPage() {
             <span>Total</span>
             <span>{formatPrice(subtotal)}</span>
           </div>
-          {/* Checkout needs user accounts (Step 4) and orders (Step 5) */}
-          <button className="btn-primary btn-block" disabled title="Checkout arrives in Step 5">
-            Checkout
-          </button>
-          <p className="muted small">Checkout is coming soon.</p>
+          {/* /checkout is protected: logged-out users are sent to log in first, then come back */}
+          <Link to="/checkout" className="btn-primary btn-block">Checkout</Link>
           <button className="link-btn" onClick={clear}>Empty cart</button>
         </aside>
       </div>

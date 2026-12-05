@@ -29,6 +29,7 @@ async function request(path, { body, method = body ? 'POST' : 'GET', signal } = 
     const err = new Error(data?.message || `Request failed (${res.status})`);
     err.status = res.status;
     err.fields = data?.errors; // per-field validation messages, if any
+    err.problems = data?.problems; // e.g. out-of-stock items at checkout
     throw err;
   }
   return data;
@@ -48,6 +49,18 @@ export const api = {
   createBook: (book) => request('/books', { body: book }),
   updateBook: (id, book) => request(`/books/${id}`, { method: 'PUT', body: book }),
   deleteBook: (id) => request(`/books/${id}`, { method: 'DELETE' }),
+
+  // Orders
+  /** items: [{ bookId, qty }] — the server looks up prices itself */
+  createOrder: (items, shippingAddress) => request('/orders', { body: { items, shippingAddress } }),
+  myOrders: (signal) => request('/orders/mine', { signal }),
+  getOrder: (id, signal) => request(`/orders/${id}`, { signal }),
+  cancelOrder: (id) => request(`/orders/${id}/cancel`, { method: 'PATCH' }),
+  allOrders: (params = {}, signal) => {
+    const qs = new URLSearchParams(Object.entries(params).filter(([, v]) => v !== '' && v != null));
+    return request(`/orders?${qs}`, { signal });
+  },
+  setOrderStatus: (id, status) => request(`/orders/${id}/status`, { method: 'PATCH', body: { status } }),
 
   // Auth
   register: (data) => request('/auth/register', { body: data }),

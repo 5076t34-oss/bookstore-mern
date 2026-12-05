@@ -45,6 +45,24 @@
 - The frontend's `RequireAuth` only decides which pages to *show*; all real checks happen in the API.
 - On page load the frontend calls `GET /auth/me` to confirm a saved token is still valid. Any `401` while logged in logs the user out.
 
+## Checkout: how overselling is prevented
+
+```
+client sends [{ bookId, qty }]  ──▶  validate shape (ids, whole-number quantities, ≤ 50 lines)
+                                ──▶  load books, check they exist and have enough stock   (fast fail → 409)
+                                ──▶  for each line:  updateOne({ _id, stock ≥ qty }, { $inc: { stock: -qty } })
+                                        └─ 0 documents modified?  → put back what was already taken → 409
+                                ──▶  create Order with prices from the DB
+                                        └─ fails (e.g. bad address)? → put the stock back → 400
+```
+
+The conditional `updateOne` is atomic in MongoDB: the "is there enough stock?" check and the decrement
+happen in one step, so two customers can never both buy the last copy. A test fires two orders at the same time to prove it.
+
+**Why not a MongoDB transaction?** Transactions need a replica set, which the free local/in-memory setup
+doesn't have. The "reserve, and undo on failure" pattern gives the same result here. With Atlas (which is
+a replica set) this could become a transaction, which would also cover a server crash halfway through.
+
 ## Frontend structure
 
 - **`api.js`** — the only file that talks to the backend; throws an `Error` with the server's message and status code.
@@ -59,4 +77,4 @@
 
 **User** — name, email (unique, lowercase), password (bcrypt hash, never returned), role (`user` | `admin`), timestamps.
 
-Planned: **Order** (user, items[], total, status).
+**Order**: user, items[] (book id + copied title, author, price, qty), total, shippingAddress, status, timestamps.

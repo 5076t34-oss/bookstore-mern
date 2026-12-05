@@ -116,6 +116,49 @@ Send only the fields to change: `{ "price": 9.99 }`
 `204` no content · `404` not found
 
 
+## Orders
+
+### Order object
+```json
+{
+  "_id": "6b13...",
+  "user": "6b12...",
+  "items": [{ "book": "6b11...", "title": "Dune", "author": "Frank Herbert", "price": 14.99, "qty": 2 }],
+  "total": 29.98,
+  "shippingAddress": { "fullName": "Alice Doe", "address": "1 Main St", "city": "Springfield", "postalCode": "12345", "country": "USA" },
+  "status": "processing",
+  "createdAt": "...", "updatedAt": "..."
+}
+```
+`items[].title/author/price` are a copy taken when the order was placed, so editing a book later doesn't change past orders.
+
+Statuses: `processing` → `shipped` → `delivered`; `processing` or `shipped` → `cancelled`. Delivered and cancelled are final.
+
+### `POST /orders` 🔑 — place an order
+```json
+{ "items": [{ "bookId": "6b11...", "qty": 2 }], "shippingAddress": { "fullName": "...", "address": "...", "city": "...", "postalCode": "...", "country": "..." } }
+```
+Only book ids and quantities are read from the client; **prices come from the database**.
+`201` order · `400` empty cart, bad quantity (whole numbers 1–100) or missing address fields · `409` not enough stock:
+```json
+{ "message": "Some items are no longer available in that quantity",
+  "problems": [{ "bookId": "6b11...", "title": "Dune", "message": "Only 1 left", "available": 1 }] }
+```
+
+### `GET /orders/mine` 🔑 — the current user's orders, newest first
+
+### `GET /orders/:id` 🔑 — one order
+Owner or admin only. Other users get `404` (not `403`) so order ids can't be probed.
+
+### `PATCH /orders/:id/cancel` 🔑 — cancel your own order
+Only while `processing`. Stock is returned. `409` if it has already shipped or been cancelled.
+
+### `GET /orders` 🛡️ — all orders
+Query: `status`, `page`, `limit` (max 50). Response is paginated like `GET /books`; `user` is populated with `name` and `email`.
+
+### `PATCH /orders/:id/status` 🛡️ — change status
+`{ "status": "shipped" }`. `409` for a transition that isn't allowed (e.g. delivered → processing). Cancelling returns stock.
+
 ## Errors
 
 All errors share one shape:

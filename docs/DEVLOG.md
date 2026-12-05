@@ -113,3 +113,39 @@ never injects raw HTML, which keeps XSS risk low. For a bigger production app I'
 - _Your words here: e.g. the difference between authentication (who are you?) and authorization (what may you do?), or 401 vs 403._
 
 **Next:** Step 5 — orders and checkout.
+
+---
+
+## Step 5 — Orders and checkout  · 2026-12-04
+
+**Built**
+- `Order` model and 6 endpoints: place order, my orders, order details, cancel, admin list, admin status change
+- Checkout page (login required) with shipping address and order summary
+- Order confirmation, "My orders" list, order details with a progress bar (processing → shipped → delivered)
+- Customers can cancel while an order is still processing; stock is returned
+- Admin orders page: filter by status, "Mark shipped / delivered", cancel
+- 10 new API tests (24 total), including two customers racing for the last copies
+
+**Decisions**
+- **Never trust the client for money.** The browser only sends book ids and quantities. Prices and the
+  total are computed on the server from the database (a test sends a fake price of $0.01 and checks it's ignored).
+- **Atomic stock reservation.** `updateOne({ _id, stock: { $gte: qty } }, { $inc: { stock: -qty } })` checks and
+  decrements in one step, so the last copy can't be sold twice. If any line fails, stock already taken is put back.
+  No transaction was used because they need a replica set (see ARCHITECTURE.md).
+- **Orders keep a copy of title and price.** Changing a book's price later must not change what someone paid.
+- **Status changes follow fixed rules** (`STATUS_TRANSITIONS`): an order can't go from delivered back to
+  processing. The update is conditional on the current status, so two admins clicking at once can't both apply.
+- **Other people's orders return 404, not 403**, so nobody can tell whether an order id exists.
+- **Friendly recovery when stock changes during checkout:** the server returns which items are short;
+  the frontend lowers those quantities in the cart and explains what changed, keeping the typed address.
+- **No real payment.** Orders are "pay on delivery". Stripe test mode is on the stretch list.
+
+**Bug found while testing in the browser**
+The checkout route showed "Page not found" even though the code was correct: the Vite dev server had missed one
+of several quick file saves on Windows and was serving an old copy. Re-saving the file fixed it. Lesson: when
+the code looks right but the app disagrees, check what the server is actually serving.
+
+**What I learned**
+- _Your words here: e.g. what a race condition is and how the conditional update prevents it._
+
+**Next:** Step 6 — deployment.
