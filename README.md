@@ -115,7 +115,7 @@ cd frontend && npm test    # 9 cart logic tests
 
 ## 👤 Author
 
-**Your Name** — [GitHub](https://github.com/your-username) · [LinkedIn](https://linkedin.com/in/your-profile)
+**Rory** — AI Engineer · [GitHub](https://github.com/5076t34-oss)
 
 ## 📄 License
 
