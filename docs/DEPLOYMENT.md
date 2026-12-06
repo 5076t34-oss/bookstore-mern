@@ -94,7 +94,7 @@ Every `git push` to `main` makes Render and Vercel redeploy automatically, and G
 | Symptom | Likely cause |
 |---|---|
 | Frontend shows "Couldn't load books: Failed to fetch" | `CLIENT_URL` on Render doesn't exactly match the Vercel URL, or `VITE_API_URL` is wrong. Changing `VITE_API_URL` needs a Vercel redeploy |
-| Render log: `MongoServerError: bad auth` | Wrong user/password in `MONGO_URI`. Special characters in the password must be URL-encoded |
+| Render log: `MongoServerError: bad auth` | Wrong user/password in `MONGO_URI`. After changing a password in Atlas, click **Update User** or it isn't saved. Special characters in the password must be URL-encoded. Test the string locally with `npm run check-mongo` (in `backend/`) |
 | Render log: connection timeout to Atlas | Network Access in Atlas doesn't allow `0.0.0.0/0` |
 | Render log: `JWT_SECRET is required in production` | `JWT_SECRET` isn't set |
 | Admin login fails | The admin is only created if the email doesn't exist yet. Check `ADMIN_EMAIL`/`ADMIN_PASSWORD` on Render |

@@ -149,3 +149,44 @@ the code looks right but the app disagrees, check what the server is actually se
 - _Your words here: e.g. what a race condition is and how the conditional update prevents it._
 
 **Next:** Step 6 — deployment.
+
+---
+
+## Step 6 — Deployment  · 2026-12-05
+
+**Live:** <https://bookstore-mern-ochre.vercel.app>  (API: `https://bookstore-mern-24bo.onrender.com/api`)
+
+**Built**
+- Database on MongoDB Atlas (free M0 cluster), API on Render, React app on Vercel ([DEPLOYMENT.md](DEPLOYMENT.md))
+- GitHub Actions CI: every push runs the 24 API tests, the 9 frontend tests and the production build
+- `vercel.json` rewrite so links like `/books/123` work when opened or refreshed directly
+- "The server is waking up" message, because Render's free plan sleeps after 15 minutes idle
+- `npm run check-mongo`: tests a connection string against Atlas without ever printing the password
+
+**Decisions**
+- **Configuration only through environment variables.** The same code runs locally (in-memory database)
+  and in production (Atlas). Nothing secret is in the repository; the server refuses to start in production
+  without `MONGO_URI` and `JWT_SECRET`.
+- **CORS allow-list, not `*`.** The API only accepts browser requests from the Vercel address (`CLIENT_URL`).
+- **`trust proxy`** is set because Render sits in front of the app; without it the rate limiter would see
+  every visitor as the same IP address.
+- **Free tiers on purpose.** Good enough for a portfolio; the cost is a slow first request after idle,
+  which the UI explains instead of hiding.
+
+**Problems I hit (and fixed)**
+1. **`bad auth : authentication failed` on Render.** The connection string looked right. I wrote a small
+   script that checks the string's format and tries to log in, hiding the password. It showed the format was
+   fine, so the password itself was wrong: I had generated a new password in Atlas but never clicked
+   **Update User**, so Atlas kept the old one.
+2. **"Failed to fetch" on the live site** while the API worked when opened directly. That's CORS: the browser
+   blocks calls from a site the API doesn't list. Setting `CLIENT_URL` on Render to the Vercel address fixed it.
+3. **"Failed to fetch (api.render.com)" when creating the service**: a network hiccup in my browser, not my
+   settings. The service had been created anyway.
+
+**Lessons**
+- Read the logs before changing anything: the exact error (`bad auth`) pointed straight at the cause.
+- Test one piece at a time (database login → API → frontend) instead of debugging the whole chain at once.
+- Never paste secrets into chats, screenshots or commits; rotate any that leak.
+
+**What I learned**
+- _Your words here: e.g. what CORS is and why the browser enforces it, or how environment variables keep secrets out of code._

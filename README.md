@@ -5,9 +5,11 @@
 A full-stack online bookstore built with **MongoDB, Express, React and Node.js**.
 Users can browse and search books, add them to a cart, and place orders; admins manage the catalogue.
 
-> **Status:** 🚧 In progress — Step 5 of 6 complete. The store works end to end; deployment is next. See the [Roadmap](docs/ROADMAP.md).
+### 🌐 Live demo: **[bookstore-mern-ochre.vercel.app](https://bookstore-mern-ochre.vercel.app)**
 
-<!-- When deployed, add: **Live demo:** https://...  |  **Screenshots:** docs/screenshots/ -->
+> The API runs on Render's free plan, which sleeps when idle: the first visit can take up to a minute to load the books.
+
+> **Status:** ✅ All 6 roadmap steps complete. See the [Roadmap](docs/ROADMAP.md) for stretch ideas.
 
 ---
 
@@ -29,7 +31,8 @@ Users can browse and search books, add them to a cart, and place orders; admins 
 | Checkout: server re-checks prices and stock; stock reserved atomically so the last copy can't be sold twice | ✅ Done |
 | "My orders" with status tracking; customers can cancel while processing (stock is returned) | ✅ Done |
 | Admin order list: filter by status, move orders through processing → shipped → delivered | ✅ Done |
-| Deployment (Render + Vercel + MongoDB Atlas) | ⏳ Step 6 |
+| Deployed: React on Vercel, API on Render, database on MongoDB Atlas | ✅ Done |
+| Continuous integration: GitHub Actions runs all tests and the build on every push | ✅ Done |
 
 ## 🛠 Tech Stack
 
@@ -37,6 +40,7 @@ Users can browse and search books, add them to a cart, and place orders; admins 
 - **Database:** MongoDB (Atlas in production, in-memory for local dev/tests)
 - **Testing:** Node's built-in test runner + Supertest (API), Vitest (frontend logic)
 - **Frontend:** React 19 + Vite, React Router, plain CSS (no UI library)
+- **Hosting & CI:** Vercel (frontend), Render (API), MongoDB Atlas (database), GitHub Actions
 
 ## 📁 Project Structure
 
@@ -53,6 +57,7 @@ bookstore-mern/
 │   │   ├── app.js                  # Express app (imported by tests)
 │   │   ├── server.js               # Starts the server
 │   │   └── seed.js                 # Sample data
+│   ├── scripts/check-mongo.js      # Tests a MongoDB connection string (password stays hidden)
 │   └── tests/                      # API tests
 ├── frontend/
 │   └── src/
