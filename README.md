@@ -74,7 +74,7 @@ bookstore-mern/
 
 ## 🚀 Getting Started
 
-**Prerequisites:** [Node.js](https://nodejs.org) 20+. MongoDB is optional for local development.
+**Prerequisites:** [Node.js](https://nodejs.org) 22+. MongoDB is optional for local development.
 
 ```bash
 cd backend
