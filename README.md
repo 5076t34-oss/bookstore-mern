@@ -9,6 +9,8 @@ Users can browse and search books, add them to a cart, and place orders; admins 
 
 > The API runs on Render's free plan, which sleeps when idle: the first visit can take up to a minute to load the books.
 
+![Project overview: the 6 build steps, tools used, and production architecture](docs/overview.png)
+
 > **Status:** ✅ All 6 roadmap steps complete. See the [Roadmap](docs/ROADMAP.md) for stretch ideas.
 
 ---

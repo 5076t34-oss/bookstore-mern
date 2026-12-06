@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1090" viewBox="0 0 1600 1090" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+<defs><filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.08"/></filter><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+<rect width="1600" height="1090" fill="#f8fafc"/>
+<rect width="1600" height="8" fill="#0f172a"/>
+<text x="50" y="82" font-size="46" font-weight="700" fill="#0f172a">📚 Online Bookstore <tspan fill="#64748b" font-weight="400">· MERN stack</tspan></text>
+<text x="52" y="122" font-size="20" fill="#475569">Built in 6 steps, from an empty folder to a live, tested, deployed web app</text>
+<text x="52" y="156" font-size="18" fill="#2563eb">bookstore-mern-ochre.vercel.app  ·  github.com/5076t34-oss/bookstore-mern</text>
+<rect x="1396.4" y="58" width="153.60000000000002" height="88" rx="14" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<text x="1473.2" y="100" font-size="32" font-weight="700" fill="#0f172a" text-anchor="middle">3</text>
+<text x="1473.2" y="128" font-size="15" fill="#64748b" text-anchor="middle">cloud services</text>
+<rect x="1220.4" y="58" width="162.0" height="88" rx="14" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<text x="1301.4" y="100" font-size="32" font-weight="700" fill="#0f172a" text-anchor="middle">33</text>
+<text x="1301.4" y="128" font-size="15" fill="#64748b" text-anchor="middle">automated tests</text>
+<rect x="1061.2" y="58" width="145.20000000000002" height="88" rx="14" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<text x="1133.8" y="100" font-size="32" font-weight="700" fill="#0f172a" text-anchor="middle">16</text>
+<text x="1133.8" y="128" font-size="15" fill="#64748b" text-anchor="middle">API endpoints</text>
+<rect x="969.2" y="58" width="78.0" height="88" rx="14" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<text x="1008.2" y="100" font-size="32" font-weight="700" fill="#0f172a" text-anchor="middle">6</text>
+<text x="1008.2" y="128" font-size="15" fill="#64748b" text-anchor="middle">steps</text>
+<rect x="50" y="205" width="476" height="300" rx="18" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<rect x="50" y="205" width="476" height="7" rx="3" fill="#2563eb"/>
+<circle cx="94" cy="257" r="24" fill="#2563eb"/>
+<text x="94" y="266" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="132" y="250" font-size="13" font-weight="700" fill="#2563eb" letter-spacing="1.5">STEP 1</text>
+<text x="132" y="277" font-size="26" font-weight="700" fill="#0f172a">Books REST API</text>
+<circle cx="80" cy="317" r="4" fill="#2563eb"/>
+<text x="94" y="323" font-size="17.5" fill="#334155">CRUD, search, filters, sorting, pagination</text>
+<circle cx="80" cy="351" r="4" fill="#2563eb"/>
+<text x="94" y="357" font-size="17.5" fill="#334155">Validation + consistent JSON errors</text>
+<circle cx="80" cy="385" r="4" fill="#2563eb"/>
+<text x="94" y="391" font-size="17.5" fill="#334155">API tests on an in-memory database</text>
+<rect x="74" y="433" width="78.5" height="30" rx="15" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-opacity="0.35"/>
+<text x="113.25" y="453" font-size="15" font-weight="600" fill="#2563eb" text-anchor="middle">Node.js</text>
+<rect x="160.5" y="433" width="93.5" height="30" rx="15" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-opacity="0.35"/>
+<text x="207.25" y="453" font-size="15" font-weight="600" fill="#2563eb" text-anchor="middle">Express 5</text>
+<rect x="262.0" y="433" width="78.5" height="30" rx="15" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-opacity="0.35"/>
+<text x="301.25" y="453" font-size="15" font-weight="600" fill="#2563eb" text-anchor="middle">MongoDB</text>
+<rect x="348.5" y="433" width="86.0" height="30" rx="15" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-opacity="0.35"/>
+<text x="391.5" y="453" font-size="15" font-weight="600" fill="#2563eb" text-anchor="middle">Mongoose</text>
+<rect x="74" y="471" width="93.5" height="30" rx="15" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-opacity="0.35"/>
+<text x="120.75" y="491" font-size="15" font-weight="600" fill="#2563eb" text-anchor="middle">node:test</text>
+<rect x="175.5" y="471" width="93.5" height="30" rx="15" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-opacity="0.35"/>
+<text x="222.25" y="491" font-size="15" font-weight="600" fill="#2563eb" text-anchor="middle">Supertest</text>
+<rect x="562" y="205" width="476" height="300" rx="18" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<rect x="562" y="205" width="476" height="7" rx="3" fill="#7c3aed"/>
+<circle cx="606" cy="257" r="24" fill="#7c3aed"/>
+<text x="606" y="266" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="644" y="250" font-size="13" font-weight="700" fill="#7c3aed" letter-spacing="1.5">STEP 2</text>
+<text x="644" y="277" font-size="26" font-weight="700" fill="#0f172a">React Frontend</text>
+<circle cx="592" cy="317" r="4" fill="#7c3aed"/>
+<text x="606" y="323" font-size="17.5" fill="#334155">Catalogue with debounced search</text>
+<circle cx="592" cy="351" r="4" fill="#7c3aed"/>
+<text x="606" y="357" font-size="17.5" fill="#334155">Filters kept in the URL (shareable links)</text>
+<circle cx="592" cy="385" r="4" fill="#7c3aed"/>
+<text x="606" y="391" font-size="17.5" fill="#334155">Loading, empty and error states</text>
+<rect x="586" y="433" width="86.0" height="30" rx="15" fill="#7c3aed" fill-opacity="0.10" stroke="#7c3aed" stroke-opacity="0.35"/>
+<text x="629.0" y="453" font-size="15" font-weight="600" fill="#7c3aed" text-anchor="middle">React 19</text>
+<rect x="680.0" y="433" width="56.0" height="30" rx="15" fill="#7c3aed" fill-opacity="0.10" stroke="#7c3aed" stroke-opacity="0.35"/>
+<text x="708.0" y="453" font-size="15" font-weight="600" fill="#7c3aed" text-anchor="middle">Vite</text>
+<rect x="744.0" y="433" width="116.0" height="30" rx="15" fill="#7c3aed" fill-opacity="0.10" stroke="#7c3aed" stroke-opacity="0.35"/>
+<text x="802.0" y="453" font-size="15" font-weight="600" fill="#7c3aed" text-anchor="middle">React Router</text>
+<rect x="868.0" y="433" width="93.5" height="30" rx="15" fill="#7c3aed" fill-opacity="0.10" stroke="#7c3aed" stroke-opacity="0.35"/>
+<text x="914.75" y="453" font-size="15" font-weight="600" fill="#7c3aed" text-anchor="middle">Plain CSS</text>
+<rect x="1074" y="205" width="476" height="300" rx="18" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<rect x="1074" y="205" width="476" height="7" rx="3" fill="#d97706"/>
+<circle cx="1118" cy="257" r="24" fill="#d97706"/>
+<text x="1118" y="266" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="1156" y="250" font-size="13" font-weight="700" fill="#d97706" letter-spacing="1.5">STEP 3</text>
+<text x="1156" y="277" font-size="26" font-weight="700" fill="#0f172a">Shopping Cart</text>
+<circle cx="1104" cy="317" r="4" fill="#d97706"/>
+<text x="1118" y="323" font-size="17.5" fill="#334155">useReducer + Context, pure tested logic</text>
+<circle cx="1104" cy="351" r="4" fill="#d97706"/>
+<text x="1118" y="357" font-size="17.5" fill="#334155">Saved in localStorage, synced across tabs</text>
+<circle cx="1104" cy="385" r="4" fill="#d97706"/>
+<text x="1118" y="391" font-size="17.5" fill="#334155">Quantities limited by stock</text>
+<rect x="1098" y="433" width="108.5" height="30" rx="15" fill="#d97706" fill-opacity="0.10" stroke="#d97706" stroke-opacity="0.35"/>
+<text x="1152.25" y="453" font-size="15" font-weight="600" fill="#d97706" text-anchor="middle">Context API</text>
+<rect x="1214.5" y="433" width="101.0" height="30" rx="15" fill="#d97706" fill-opacity="0.10" stroke="#d97706" stroke-opacity="0.35"/>
+<text x="1265.0" y="453" font-size="15" font-weight="600" fill="#d97706" text-anchor="middle">useReducer</text>
+<rect x="1323.5" y="433" width="116.0" height="30" rx="15" fill="#d97706" fill-opacity="0.10" stroke="#d97706" stroke-opacity="0.35"/>
+<text x="1381.5" y="453" font-size="15" font-weight="600" fill="#d97706" text-anchor="middle">localStorage</text>
+<rect x="1447.5" y="433" width="71.0" height="30" rx="15" fill="#d97706" fill-opacity="0.10" stroke="#d97706" stroke-opacity="0.35"/>
+<text x="1483.0" y="453" font-size="15" font-weight="600" fill="#d97706" text-anchor="middle">Vitest</text>
+<rect x="50" y="535" width="476" height="300" rx="18" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<rect x="50" y="535" width="476" height="7" rx="3" fill="#dc2626"/>
+<circle cx="94" cy="587" r="24" fill="#dc2626"/>
+<text x="94" y="596" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="132" y="580" font-size="13" font-weight="700" fill="#dc2626" letter-spacing="1.5">STEP 4</text>
+<text x="132" y="607" font-size="26" font-weight="700" fill="#0f172a">Auth &amp; Admin</text>
+<circle cx="80" cy="647" r="4" fill="#dc2626"/>
+<text x="94" y="653" font-size="17.5" fill="#334155">Register/login, bcrypt-hashed passwords</text>
+<circle cx="80" cy="681" r="4" fill="#dc2626"/>
+<text x="94" y="687" font-size="17.5" fill="#334155">JWT tokens, protected routes, rate limits</text>
+<circle cx="80" cy="715" r="4" fill="#dc2626"/>
+<text x="94" y="721" font-size="17.5" fill="#334155">Admin role enforced by the API (401/403)</text>
+<rect x="74" y="763" width="71.0" height="30" rx="15" fill="#dc2626" fill-opacity="0.10" stroke="#dc2626" stroke-opacity="0.35"/>
+<text x="109.5" y="783" font-size="15" font-weight="600" fill="#dc2626" text-anchor="middle">bcrypt</text>
+<rect x="153.0" y="763" width="138.5" height="30" rx="15" fill="#dc2626" fill-opacity="0.10" stroke="#dc2626" stroke-opacity="0.35"/>
+<text x="222.25" y="783" font-size="15" font-weight="600" fill="#dc2626" text-anchor="middle">JSON Web Tokens</text>
+<rect x="299.5" y="763" width="161.0" height="30" rx="15" fill="#dc2626" fill-opacity="0.10" stroke="#dc2626" stroke-opacity="0.35"/>
+<text x="380.0" y="783" font-size="15" font-weight="600" fill="#dc2626" text-anchor="middle">express-rate-limit</text>
+<rect x="562" y="535" width="476" height="300" rx="18" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<rect x="562" y="535" width="476" height="7" rx="3" fill="#059669"/>
+<circle cx="606" cy="587" r="24" fill="#059669"/>
+<text x="606" y="596" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<text x="644" y="580" font-size="13" font-weight="700" fill="#059669" letter-spacing="1.5">STEP 5</text>
+<text x="644" y="607" font-size="26" font-weight="700" fill="#0f172a">Orders &amp; Checkout</text>
+<circle cx="592" cy="647" r="4" fill="#059669"/>
+<text x="606" y="653" font-size="17.5" fill="#334155">Prices recalculated on the server</text>
+<circle cx="592" cy="681" r="4" fill="#059669"/>
+<text x="606" y="687" font-size="17.5" fill="#334155">Atomic stock reservation, no overselling</text>
+<circle cx="592" cy="715" r="4" fill="#059669"/>
+<text x="606" y="721" font-size="17.5" fill="#334155">Order tracking + admin status workflow</text>
+<rect x="586" y="763" width="86.0" height="30" rx="15" fill="#059669" fill-opacity="0.10" stroke="#059669" stroke-opacity="0.35"/>
+<text x="629.0" y="783" font-size="15" font-weight="600" fill="#059669" text-anchor="middle">Mongoose</text>
+<rect x="680.0" y="763" width="131.0" height="30" rx="15" fill="#059669" fill-opacity="0.10" stroke="#059669" stroke-opacity="0.35"/>
+<text x="745.5" y="783" font-size="15" font-weight="600" fill="#059669" text-anchor="middle">Atomic updates</text>
+<rect x="819.0" y="763" width="86.0" height="30" rx="15" fill="#059669" fill-opacity="0.10" stroke="#059669" stroke-opacity="0.35"/>
+<text x="862.0" y="783" font-size="15" font-weight="600" fill="#059669" text-anchor="middle">REST API</text>
+<rect x="1074" y="535" width="476" height="300" rx="18" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<rect x="1074" y="535" width="476" height="7" rx="3" fill="#0891b2"/>
+<circle cx="1118" cy="587" r="24" fill="#0891b2"/>
+<text x="1118" y="596" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<text x="1156" y="580" font-size="13" font-weight="700" fill="#0891b2" letter-spacing="1.5">STEP 6</text>
+<text x="1156" y="607" font-size="26" font-weight="700" fill="#0f172a">Deploy &amp; CI</text>
+<circle cx="1104" cy="647" r="4" fill="#0891b2"/>
+<text x="1118" y="653" font-size="17.5" fill="#334155">Database on Atlas, API on Render</text>
+<circle cx="1104" cy="681" r="4" fill="#0891b2"/>
+<text x="1118" y="687" font-size="17.5" fill="#334155">Frontend on Vercel, CORS allow-list</text>
+<circle cx="1104" cy="715" r="4" fill="#0891b2"/>
+<text x="1118" y="721" font-size="17.5" fill="#334155">Tests + build run on every push</text>
+<rect x="1098" y="763" width="123.5" height="30" rx="15" fill="#0891b2" fill-opacity="0.10" stroke="#0891b2" stroke-opacity="0.35"/>
+<text x="1159.75" y="783" font-size="15" font-weight="600" fill="#0891b2" text-anchor="middle">MongoDB Atlas</text>
+<rect x="1229.5" y="763" width="71.0" height="30" rx="15" fill="#0891b2" fill-opacity="0.10" stroke="#0891b2" stroke-opacity="0.35"/>
+<text x="1265.0" y="783" font-size="15" font-weight="600" fill="#0891b2" text-anchor="middle">Render</text>
+<rect x="1308.5" y="763" width="71.0" height="30" rx="15" fill="#0891b2" fill-opacity="0.10" stroke="#0891b2" stroke-opacity="0.35"/>
+<text x="1344.0" y="783" font-size="15" font-weight="600" fill="#0891b2" text-anchor="middle">Vercel</text>
+<rect x="1387.5" y="763" width="131.0" height="30" rx="15" fill="#0891b2" fill-opacity="0.10" stroke="#0891b2" stroke-opacity="0.35"/>
+<text x="1453.0" y="783" font-size="15" font-weight="600" fill="#0891b2" text-anchor="middle">GitHub Actions</text>
+<rect x="50" y="870" width="1500" height="190" rx="18" fill="#0f172a"/>
+<text x="80" y="912" font-size="14" font-weight="700" fill="#94a3b8" letter-spacing="2">HOW IT RUNS IN PRODUCTION</text>
+<rect x="105.0" y="932" width="280" height="74" rx="12" fill="#1e293b" stroke="#334155"/>
+<text x="245.0" y="964" font-size="21" font-weight="700" fill="#f8fafc" text-anchor="middle">Visitor's browser</text>
+<text x="245.0" y="990" font-size="15" fill="#94a3b8" text-anchor="middle">any device</text>
+<line x1="395.0" y1="969" x2="465.0" y2="969" stroke="#64748b" stroke-width="3" marker-end="url(#ar)"/>
+<text x="430.0" y="954" font-size="13" fill="#94a3b8" text-anchor="middle">HTTPS</text>
+<rect x="475.0" y="932" width="280" height="74" rx="12" fill="#1e293b" stroke="#334155"/>
+<text x="615.0" y="964" font-size="21" font-weight="700" fill="#f8fafc" text-anchor="middle">Vercel</text>
+<text x="615.0" y="990" font-size="15" fill="#94a3b8" text-anchor="middle">React app (static, CDN)</text>
+<line x1="765.0" y1="969" x2="835.0" y2="969" stroke="#64748b" stroke-width="3" marker-end="url(#ar)"/>
+<text x="800.0" y="954" font-size="13" fill="#94a3b8" text-anchor="middle">JSON / JWT</text>
+<rect x="845.0" y="932" width="280" height="74" rx="12" fill="#1e293b" stroke="#334155"/>
+<text x="985.0" y="964" font-size="21" font-weight="700" fill="#f8fafc" text-anchor="middle">Render</text>
+<text x="985.0" y="990" font-size="15" fill="#94a3b8" text-anchor="middle">Express REST API</text>
+<line x1="1135.0" y1="969" x2="1205.0" y2="969" stroke="#64748b" stroke-width="3" marker-end="url(#ar)"/>
+<text x="1170.0" y="954" font-size="13" fill="#94a3b8" text-anchor="middle">Mongoose</text>
+<rect x="1215.0" y="932" width="280" height="74" rx="12" fill="#1e293b" stroke="#334155"/>
+<text x="1355.0" y="964" font-size="21" font-weight="700" fill="#f8fafc" text-anchor="middle">MongoDB Atlas</text>
+<text x="1355.0" y="990" font-size="15" fill="#94a3b8" text-anchor="middle">cloud database</text>
+<text x="800" y="1040" font-size="16" fill="#cbd5e1" text-anchor="middle">Every git push → GitHub Actions runs 24 API tests + 9 frontend tests + production build → Render &amp; Vercel redeploy automatically</text>
+</svg>
