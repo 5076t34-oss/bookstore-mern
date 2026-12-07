@@ -189,4 +189,26 @@ the code looks right but the app disagrees, check what the server is actually se
 - Never paste secrets into chats, screenshots or commits; rotate any that leak.
 
 **What I learned**
-- _Your words here: e.g. what CORS is and why the browser enforces it, or how environment variables keep secrets out of code._
+
+*How the pieces fit together.* This was my first website, and I learned that an e-commerce site is made of several tools working together:
+- **MongoDB Atlas** is the database. It runs in the cloud and stores all the information: books, prices, stock levels, users and orders.
+- **Render** hosts the backend, my Express API. The backend contains the business logic: it checks logins, calculates prices and totals, and updates stock when someone buys a book.
+- **Vercel** hosts the frontend, the React website people see in their browser.
+
+The frontend talks to the backend through a **REST API** (requests like `GET /api/books`), and the backend talks to the database using a connection string. The browser never talks to the database directly.
+
+*Never trust the browser.* The browser sends which books and how many, but anyone can change a request using developer tools. So the server ignores any price sent from the browser. It looks up the real price of each book in the database and calculates the total itself, so nobody can edit the order to pay less.
+
+*The last copy problem.* If two people order the last copy at almost the same time, both could see "1 in stock" and both orders could go through. I solved this with an **atomic update**: the backend asks MongoDB to decrease the stock *only if* stock is at least the quantity ordered, and this check and the decrease happen in one single step. One order succeeds; the other gets an "out of stock" message. A test proves it by sending two orders at the same moment.
+
+*Passwords are hashed, not encrypted.* I used bcrypt, a one-way hash: it can't be turned back into the password. Attackers could only guess passwords one at a time, and bcrypt is deliberately slow, which makes guessing very expensive. If the database were ever breached, there would be no readable passwords.
+
+*401 vs 403.* 401 means you're not logged in. 403 means you're logged in but not allowed, for example a regular user trying to delete a book. The API checks this on every request; hiding admin buttons in React is only for convenience.
+
+*Secrets stay out of the code.* The database password and the JWT secret are stored in Render's environment settings, never in the code or on GitHub. When a password was accidentally exposed, I changed it.
+
+*Debugging the deployment.* I ran into several errors while testing and deploying. I learned that each service has to be correctly configured to trust the next one:
+- the backend needs the right database username and password (my `bad auth` error, fixed by clicking **Update User** in Atlas after changing the password),
+- the backend has to allow the frontend's address (the CORS error, fixed by setting `CLIENT_URL` on Render).
+
+Reading the error logs carefully showed me exactly what was wrong each time, instead of guessing.
